@@ -1,0 +1,196 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ImageCarousel from '../components/ImageCarousel.astro';
+import LocationSection from '../components/LocationSection.astro';
+import { GALLERY_PHOTOS } from '../data/site';
+
+const pillars = [
+  'Diversidade & Inclusão',
+  'Bandas Alternativas',
+  'Drinks & Cervejas Artesanais',
+  'Atendimento Acolhedor',
+];
+---
+
+<BaseLayout
+  title="Sobre"
+  description="Conheça a história do Porão da Cerveja: mais de uma década representando a cena underground de São Paulo com jazz, rock, metal, punk e cervejas artesanais."
+  ogImage="/media/bar-exterior.jpg"
+>
+  <section class="page-hero bg-pattern1">
+    <div class="container about-hero">
+      <div class="about-hero__text">
+        <p class="eyebrow">O Porão da Cerveja</p>
+        <h1 class="section-title">Conheça o Porão da Cerveja</h1>
+        <p>
+          Há mais de uma década, o Porão da Cerveja é um dos principais pontos de encontro da cena
+          underground de São Paulo, conhecido por seu ambiente acolhedor, intimista e autêntico.
+          Venha, seja você mesmo e celebre com a gente.
+        </p>
+        <p>
+          Nossa programação musical permeia o jazz, rock, metal, punk e os mais variados estilos.
+          Sempre apoiando bandas autorais e servindo as melhores cervejas artesanais!
+        </p>
+      </div>
+
+      <div class="about-hero__media">
+        <img
+          src="/media/bar-exterior.jpg"
+          alt="Fachada e ambiente do Porão da Cerveja na Barra Funda"
+          width="800"
+          height="600"
+          class="float3"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="pillars-section">
+    <div class="container">
+      <ul class="pillars-grid">
+        {
+          pillars.map((pillar) => (
+            <li class="purple-card pillar-card">
+              <h2>{pillar}</h2>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="story-section bg-pattern1">
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-copy">
+          <p class="eyebrow">Nossa história</p>
+          <p class="lead-p">
+            Começamos como um pequeno Bar de Música Alternativa no Subsolo de um supermercado, no
+            centro de São Paulo, e hoje expandimos para uma casa de dois andares na Rua Lopes de
+            Oliveira 610, na Barra Funda!
+          </p>
+          <p>
+            Aqui celebramos festivais de arte, karaokês, exposições e apresentações musicais. Com
+            ambiente rico em detalhes, como colagens, grafites, artes e vídeos sempre alinhados com
+            essa experiência sensorial.
+          </p>
+          <p>
+            Além do Bar e do Salão dos Festivais, também contamos com um espaçoso jardim!
+          </p>
+          <a class="btn-outline" href="/programacao/">VER PROGRAMAÇÃO</a>
+        </div>
+
+        <div class="story-photo">
+          <img
+            src="/media/bar-vibe-1.webp"
+            alt="Experiência underground no Porão da Cerveja"
+            width="800"
+            height="800"
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <div class="about-gallery">
+        <ImageCarousel photos={GALLERY_PHOTOS} label="Galeria do Porão da Cerveja" />
+      </div>
+    </div>
+  </section>
+
+  <LocationSection showHeading={true} />
+</BaseLayout>
+
+<style>
+  .about-hero {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+
+  @media (min-width: 880px) {
+    .about-hero {
+      grid-template-columns: 1.15fr 0.85fr;
+    }
+  }
+
+  .about-hero__text p {
+    color: var(--color-text-muted);
+    font-size: 1.04rem;
+    max-width: 58ch;
+  }
+
+  .about-hero__media img {
+    width: 100%;
+    border: 1px solid rgba(99, 0, 255, 0.7);
+    box-shadow: 0 0 60px rgba(99, 0, 255, 0.3);
+    object-fit: cover;
+    aspect-ratio: 4 / 3;
+  }
+
+  .pillars-section {
+    background: var(--color-purple);
+    padding-block: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .pillars-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .pillar-card {
+    text-align: center;
+    background: rgba(0, 0, 0, 0.88);
+    display: grid;
+    place-items: center;
+    min-height: 120px;
+  }
+
+  .pillar-card h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 0;
+  }
+
+  .story-section {
+    padding-block: clamp(3.5rem, 7vw, 6rem);
+  }
+
+  .story-grid {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: center;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  @media (min-width: 880px) {
+    .story-grid {
+      grid-template-columns: 1.15fr 0.85fr;
+    }
+  }
+
+  .story-copy .lead-p {
+    font-size: 1.16rem;
+    color: #fff;
+  }
+
+  .story-copy p {
+    color: var(--color-text-muted);
+    margin: 0 0 1.25rem;
+  }
+
+  .story-photo img {
+    width: 100%;
+    border: 1px solid rgba(255, 0, 211, 0.55);
+    object-fit: cover;
+  }
+
+  .about-gallery {
+    margin-top: 2rem;
+  }
+</style>

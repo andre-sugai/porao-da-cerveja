@@ -1,0 +1,439 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InstagramFeed from '../components/InstagramFeed.astro';
+import MenuTabs from '../components/MenuTabs.astro';
+import ImageCarousel from '../components/ImageCarousel.astro';
+import MarqueeStrip from '../components/MarqueeStrip.astro';
+import LocationSection from '../components/LocationSection.astro';
+import { GALLERY_PHOTOS, SITE } from '../data/site';
+import { WEEKLY_ATTRACTIONS } from '../data/schedule';
+---
+
+<BaseLayout title={SITE.name} description={SITE.description}>
+  <!-- 1. Full-viewport Hero with lightweight muted loop video -->
+  <section class="hero" aria-label="Apresentação do Porão da Cerveja">
+    <video
+      id="hero-video"
+      class="hero__video"
+      autoplay
+      muted
+      loop
+      playsinline
+      poster="/media/hero-poster-desktop.jpg"
+      aria-hidden="true"
+    ></video>
+    <script is:inline>
+      (function () {
+        const video = document.getElementById('hero-video');
+        if (!video) return;
+        const mq = window.matchMedia('(max-width: 767px)');
+        function applySource() {
+          const isMobile = mq.matches;
+          const base = isMobile ? '/media/hero-mobile' : '/media/hero-desktop';
+          const poster = isMobile ? '/media/hero-poster.jpg' : '/media/hero-poster-desktop.jpg';
+          if (video.dataset.current === base) return;
+          video.dataset.current = base;
+          video.setAttribute('poster', poster);
+          video.innerHTML =
+            '<source src="' + base + '.webm" type="video/webm" />' +
+            '<source src="' + base + '.mp4" type="video/mp4" />';
+          video.load();
+          video.play().catch(function () {});
+        }
+        applySource();
+        if (mq.addEventListener) {
+          mq.addEventListener('change', applySource);
+        }
+      })();
+    </script>
+    <div class="hero__overlay" aria-hidden="true"></div>
+
+    <div class="container hero__content">
+      <img
+        class="hero__badge"
+        src="/media/logo-badge.svg"
+        alt={SITE.name}
+        width="240"
+        height="240"
+        fetchpriority="high"
+      />
+      <h1 class="hero__title">BAR UNDERGROUND EM SÃO PAULO</h1>
+      <p class="hero__genres">JAZZ <span>|</span> PUNK <span>|</span> ROCK</p>
+      <a
+        class="hero__address"
+        href={SITE.maps.directionsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor">
+          <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+        </svg>
+        <span>{SITE.address.street} — {SITE.address.neighborhood}</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 2. Purple Próximos Eventos / Programação section -->
+  <section class="events-band" aria-labelledby="events-heading">
+    <div class="events-band__watermark" aria-hidden="true">
+      <span class="watermark-title text-lead">PROGRAMAÇÃO</span>
+    </div>
+
+    <div class="container events-band__inner">
+      <header class="events-band__header">
+        <h2 id="events-heading" class="section-title">PRÓXIMOS EVENTOS</h2>
+      </header>
+      <InstagramFeed limit={8} />
+    </div>
+  </section>
+
+  <!-- 3. Atrações Semanais timeline -->
+  <section class="timeline-section bg-pattern1" aria-labelledby="weekly-heading">
+    <div class="container">
+      <header class="timeline-section__header">
+        <p class="eyebrow">Toda semana tem som</p>
+        <h2 id="weekly-heading" class="section-title">ATRAÇÕES SEMANAIS</h2>
+      </header>
+
+      <ol class="timeline">
+        {
+          WEEKLY_ATTRACTIONS.map((item, idx) => (
+            <li
+              class={`timeline__item ${idx % 2 === 1 ? 'timeline__item--right' : ''}`}
+              data-timeline-item
+            >
+              <div class="timeline__marker" aria-hidden="true"></div>
+              <article class="purple-card timeline-card">
+                <span class="timeline-day-label">{item.day}</span>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </article>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. Marquee -->
+  <MarqueeStrip
+    text="DRINKS & APERITIVOS • ROCK PSICODÉLICO • PUNK NACIONAL • KARAOKÊ • BANDAS AUTORAIS"
+    accent="purple"
+  />
+
+  <!-- 5. Cervejas Artesanais preview -->
+  <section class="beer-section" aria-labelledby="beers-heading">
+    <img
+      class="beer-section__tap"
+      src="/media/art-cervejas-home.png"
+      alt=""
+      aria-hidden="true"
+      width="675"
+      height="1350"
+      loading="lazy"
+    />
+    <div class="container">
+      <div class="beer-section__content">
+        <p class="eyebrow">Cervejas Artesanais</p>
+        <h2 id="beers-heading" class="section-title">NOSSAS CERVEJAS</h2>
+        <MenuTabs preview={true} idPrefix="home-menu" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Cerveja, Arte & Cultura -->
+  <section class="culture-section bg-pattern1" aria-labelledby="culture-heading">
+    <div class="container">
+      <div class="culture-header">
+        <div>
+          <p class="eyebrow">Sobre Nós</p>
+          <h2 id="culture-heading" class="section-title">Cerveja, Arte &amp; Cultura</h2>
+        </div>
+        <div class="culture-header__copy">
+          <p>
+            Há 10 anos, representamos a cena underground para quem curte som independente,
+            alternativo e o que aparecer de bom!
+          </p>
+          <a class="btn-outline" href="/sobre/">CONHECER MAIS</a>
+        </div>
+      </div>
+
+      <ImageCarousel photos={GALLERY_PHOTOS.slice(0, 8)} label="Fotos do Porão da Cerveja" />
+    </div>
+  </section>
+
+  <!-- 7. Location & Hours -->
+  <LocationSection showHeading={true} />
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    padding-top: var(--header-height);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .hero__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 1;
+  }
+
+  .hero__overlay {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(149deg, rgba(0, 0, 0, 0.52) 79%, rgb(22, 3, 60) 100%);
+  }
+
+  @media (min-width: 768px) {
+    .hero__overlay {
+      background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.62) 64%, rgb(22, 3, 60) 100%);
+    }
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+    padding-block: 3rem;
+  }
+
+  .hero__badge {
+    width: clamp(160px, 22vw, 240px);
+    height: auto;
+    filter: drop-shadow(0 0 28px rgba(99, 0, 255, 0.45));
+  }
+
+  .hero__title {
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 5.2vw, 4.4rem);
+    letter-spacing: 0.03em;
+    line-height: 1;
+    text-transform: uppercase;
+    margin: 0;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.7);
+  }
+
+  .hero__genres {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3.2vw, 2.7rem);
+    letter-spacing: 0.08em;
+    color: var(--color-magenta);
+    margin: 0;
+  }
+
+  .hero__genres span {
+    color: rgba(255, 255, 255, 0.7);
+    margin-inline: 0.35rem;
+  }
+
+  .hero__address {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.25rem;
+    padding: 0.5rem 1rem;
+    font-size: clamp(0.9rem, 1.2vw, 1.08rem);
+    color: #fff;
+    border-radius: var(--radius-pill);
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .hero__address:hover {
+    border-color: var(--color-magenta);
+    background: rgba(99, 0, 255, 0.3);
+  }
+
+  /* Events Purple Band */
+  .events-band {
+    position: relative;
+    background: var(--color-purple);
+    padding-block: clamp(3rem, 6vw, 5rem);
+    overflow: hidden;
+  }
+
+  .events-band__watermark {
+    position: absolute;
+    top: clamp(0.5rem, 2vw, 1.5rem);
+    left: 2rem;
+    right: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .events-band__inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .events-band__header {
+    margin-bottom: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .events-band__header .section-title {
+    color: #fff;
+    margin: 0;
+  }
+
+  /* Timeline */
+  .timeline-section {
+    padding-block: clamp(3.5rem, 7vw, 6rem);
+  }
+
+  .timeline-section__header {
+    text-align: center;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 16px;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, var(--color-purple), var(--color-magenta), transparent);
+  }
+
+  .timeline__item {
+    position: relative;
+    padding-left: 3rem;
+  }
+
+  .timeline__marker {
+    position: absolute;
+    left: 8px;
+    top: 1.5rem;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #000;
+    border: 3px solid var(--color-magenta);
+    box-shadow: 0 0 16px rgba(255, 0, 211, 0.7);
+  }
+
+  .timeline-card h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+    text-transform: uppercase;
+    margin: 0.5rem 0 0.65rem;
+    letter-spacing: 0.03em;
+  }
+
+  .timeline-card p {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 820px) {
+    .timeline::before {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .timeline__item {
+      width: 50%;
+      padding-left: 0;
+      padding-right: 2.75rem;
+    }
+
+    .timeline__item--right {
+      margin-left: 50%;
+      padding-right: 0;
+      padding-left: 2.75rem;
+    }
+
+    .timeline__marker {
+      left: auto;
+      right: -9px;
+    }
+
+    .timeline__item--right .timeline__marker {
+      left: -9px;
+      right: auto;
+    }
+  }
+
+  /* Beer Section */
+  .beer-section {
+    position: relative;
+    background: linear-gradient(180deg, #000 0%, #120526 50%, #000 100%);
+    padding-block: clamp(4rem, 8vw, 6.5rem);
+    overflow: hidden;
+  }
+
+  .beer-section__tap {
+    display: none;
+  }
+
+  .beer-section__content {
+    position: relative;
+    z-index: 2;
+  }
+
+  @media (min-width: 960px) {
+    .beer-section__tap {
+      display: block;
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: clamp(240px, 26vw, 400px);
+      height: auto;
+      pointer-events: none;
+      z-index: 1;
+      filter: drop-shadow(0 20px 50px rgba(99, 0, 255, 0.4));
+    }
+
+    .beer-section__content {
+      margin-left: clamp(220px, 24vw, 370px);
+    }
+  }
+
+  /* Culture Section */
+  .culture-section {
+    padding-block: clamp(3.5rem, 7vw, 6rem);
+  }
+
+  .culture-header {
+    display: grid;
+    gap: 1.5rem;
+    align-items: end;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  @media (min-width: 820px) {
+    .culture-header {
+      grid-template-columns: 1.15fr 0.85fr;
+    }
+  }
+
+  .culture-header__copy p {
+    margin: 0 0 1.25rem;
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+  }
+</style>

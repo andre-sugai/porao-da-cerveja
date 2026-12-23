@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Política de Privacidade"
+  description="Saiba como o Porão da Cerveja trata dados enviados pelo formulário de contato e informações de navegação conforme a LGPD."
+>
+  <section class="page-hero bg-pattern1">
+    <div class="container policy-container">
+      <p class="eyebrow">Transparência e LGPD</p>
+      <h1 class="section-title">Política de Privacidade</h1>
+      <p>
+        O <strong>{SITE.name}</strong> (CNPJ {SITE.cnpj}) valoriza a privacidade de seus visitantes
+        e clientes. Esta página explica de forma direta como tratamos as informações coletadas por
+        meio deste site.
+      </p>
+
+      <h2>1. Dados coletados</h2>
+      <p>
+        Quando você envia uma inscrição na página <a href="/seu-evento-aqui/">Seu Evento Aqui</a>,
+        coletamos apenas as informações fornecidas voluntariamente no formulário: nome completo,
+        e-mail, telefone/WhatsApp e mensagem de apresentação.
+      </p>
+
+      <h2>2. Finalidade do uso</h2>
+      <p>
+        Esses dados são utilizados exclusivamente para responder à sua solicitação, agendar shows,
+        eventos ou parcerias culturais com nossa produção. Não vendemos nem compartilhamos seus
+        dados com terceiros para fins publicitários.
+      </p>
+
+      <h2>3. Serviços de terceiros</h2>
+      <p>
+        Nosso site incorpora recursos externos como Google Maps (para visualização de endereço e
+        rotas), Google Fonts, links para WhatsApp e Instagram. O uso desses serviços está sujeito
+        às respectivas políticas de privacidade de cada plataforma.
+      </p>
+
+      <h2>4. Seus direitos e contato</h2>
+      <p>
+        Você pode solicitar a atualização ou exclusão dos dados enviados a qualquer momento pelo
+        e-mail <a href={`mailto:${SITE.contact.email}`}>{SITE.contact.email}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .policy-container {
+    max-width: 780px;
+  }
+
+  .policy-container h2 {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    text-transform: uppercase;
+    margin: 2rem 0 0.5rem;
+    color: var(--color-magenta);
+  }
+
+  .policy-container p {
+    color: var(--color-text-muted);
+    margin: 0 0 1rem;
+  }
+
+  .policy-container a {
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-color: var(--color-magenta);
+  }
+</style>

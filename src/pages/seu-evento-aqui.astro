@@ -1,0 +1,422 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ImageCarousel from '../components/ImageCarousel.astro';
+import MarqueeStrip from '../components/MarqueeStrip.astro';
+import LocationSection from '../components/LocationSection.astro';
+import { GALLERY_PHOTOS, SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Seu Evento Aqui"
+  description="Traga sua banda autoral, festival, sarau, lançamento de livro ou aniversário para o Porão da Cerveja na Barra Funda. Equipamentos profissionais e salão acústico."
+  ogImage="/media/event-stage.jpg"
+>
+  <section class="page-hero event-hero bg-pattern1">
+    <div class="container">
+      <div class="event-hero__content">
+        <p class="eyebrow">Bandas, Festivais e Comemorações</p>
+        <h1 class="section-title">Venha fazer seu Evento conosco!</h1>
+        <p>
+          Bandas autorais, Festivais, Apresentações, Saraus, lançamentos de livro, aniversários e
+          muito mais! Apoiamos todo tipo de confraternização, não importa o tamanho. Celebramos
+          todos os estilos musicais!
+        </p>
+        <p>
+          Se você quer fazer sua festa em um bar consolidado e ter uma experiência fora da curva, o
+          Porão da Cerveja vai acolher sua ideia e celebrar seu evento!
+        </p>
+        <a class="btn-solid" href="#formulario-evento">Inscrever meu evento ou banda</a>
+      </div>
+
+      <div class="event-carousel">
+        <ImageCarousel photos={GALLERY_PHOTOS.slice(0, 6)} label="Fotos do palco e eventos" />
+      </div>
+    </div>
+  </section>
+
+  <MarqueeStrip
+    text="ROCK ALTERNATIVO • HEAVY METAL • DARKWAVE • ROCK INDIE • PUNK • JAZZ • ROCK PSICODÉLICO"
+    accent="magenta"
+  />
+
+  <section class="features-section">
+    <div class="features-grid">
+      <article class="feature-card">
+        <img src="/media/event-sound.jpg" alt="" aria-hidden="true" loading="lazy" />
+        <div class="feature-card__overlay">
+          <h2>Equipamentos Profissionais</h2>
+          <p>
+            Oferecemos bateria, amplificador de baixo/guitarra, mesa com PA e dois microfones. Tudo
+            em um Salão totalmente acústico.
+          </p>
+        </div>
+      </article>
+
+      <article class="feature-card">
+        <img src="/media/event-stage.jpg" alt="" aria-hidden="true" loading="lazy" />
+        <div class="feature-card__overlay">
+          <h2>Torne o seu Evento Inesquecível!</h2>
+          <p>
+            Somos um bar famoso por seus grandes festivais autorais, frequentado todas as noites. O
+            Porão da Cerveja é referência em São Paulo.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="form-section bg-pattern1" id="formulario-evento" aria-labelledby="form-heading">
+    <div class="container form-container">
+      <header class="form-header">
+        <p class="eyebrow">Fale com a produção</p>
+        <h2 id="form-heading" class="section-title">Formulário</h2>
+        <p>
+          Preencha os dados abaixo para inscrever sua banda ou propor um evento. Se preferir,
+          envie um e-mail para{' '}
+          <a class="inline-link" href={`mailto:${SITE.contact.email}`}>{SITE.contact.email}</a>.
+        </p>
+      </header>
+
+      <form
+        id="bandas-form"
+        name="bandas-eventos"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        class="event-form purple-card"
+        novalidate
+      >
+        <input type="hidden" name="form-name" value="bandas-eventos" />
+        <p class="visually-hidden" aria-hidden="true">
+          <label>
+            Não preencha este campo:
+            <input name="bot-field" tabindex="-1" autocomplete="off" />
+          </label>
+        </p>
+
+        <div class="field">
+          <label for="nome">Nome Completo <span aria-hidden="true">*</span></label>
+          <input
+            type="text"
+            id="nome"
+            name="nome"
+            autocomplete="name"
+            enterkeyhint="next"
+            required
+          />
+          <span class="field-error" id="nome-error" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="email">Seu E-mail <span aria-hidden="true">*</span></label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="next"
+            required
+          />
+          <span class="field-error" id="email-error" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="telefone">Telefone ou WhatsApp <span aria-hidden="true">*</span></label>
+          <input
+            type="tel"
+            id="telefone"
+            name="telefone"
+            autocomplete="tel"
+            inputmode="tel"
+            enterkeyhint="next"
+            required
+          />
+          <span class="field-error" id="telefone-error" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="apresentacao">Apresentação <span aria-hidden="true">*</span></label>
+          <textarea
+            id="apresentacao"
+            name="apresentacao"
+            rows="5"
+            placeholder="Conte sobre sua banda, estilo musical, links de som/redes ou detalhes do evento..."
+            required
+          ></textarea>
+          <span class="field-error" id="apresentacao-error" aria-live="polite"></span>
+        </div>
+
+        <button type="submit" class="btn-solid submit-btn" id="form-submit">
+          Enviar Inscrição
+        </button>
+
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <LocationSection showHeading={true} />
+</BaseLayout>
+
+<style>
+  .event-hero__content {
+    max-width: 780px;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .event-hero__content p {
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+  }
+
+  .event-hero__content .btn-solid {
+    margin-top: 0.75rem;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 820px) {
+    .features-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .feature-card {
+    position: relative;
+    min-height: clamp(280px, 34vw, 420px);
+    overflow: hidden;
+    display: grid;
+    align-items: end;
+  }
+
+  .feature-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .feature-card__overlay {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(2rem, 5vw, 4rem);
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.85), rgba(22, 3, 60, 0.7));
+  }
+
+  .feature-card h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+    text-transform: uppercase;
+    margin: 0 0 0.75rem;
+  }
+
+  .feature-card p {
+    margin: 0;
+    max-width: 44ch;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .form-section {
+    padding-block: clamp(3.5rem, 7vw, 6rem);
+  }
+
+  .form-container {
+    max-width: 720px;
+  }
+
+  .form-header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .form-header p {
+    color: var(--color-text-muted);
+  }
+
+  .inline-link {
+    color: var(--color-magenta);
+    font-weight: 600;
+  }
+
+  .inline-link:hover {
+    text-decoration: underline;
+  }
+
+  .event-form {
+    display: grid;
+    gap: 1.35rem;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .field label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+
+  .field label span {
+    color: var(--color-magenta);
+  }
+
+  .field input,
+  .field textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.75rem 0.95rem;
+    background: #0a0412;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: var(--radius-sm);
+    font-size: max(1rem, 1em);
+    color: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .field textarea {
+    resize: vertical;
+    min-height: 130px;
+  }
+
+  .field input:user-invalid,
+  .field textarea:user-invalid,
+  .field [aria-invalid='true'] {
+    border-color: var(--color-crimson);
+  }
+
+  .field input:focus-visible,
+  .field textarea:focus-visible {
+    border-color: var(--color-magenta);
+    box-shadow: 0 0 0 2px rgba(255, 0, 211, 0.35);
+    outline: none;
+  }
+
+  .field-error {
+    font-size: 0.85rem;
+    color: #ff6b8b;
+    min-height: 1.1em;
+  }
+
+  .submit-btn {
+    width: 100%;
+  }
+
+  .form-status {
+    margin: 0;
+    font-weight: 600;
+    text-align: center;
+    min-height: 1.2em;
+  }
+
+  .form-status.is-success {
+    color: #5bba67;
+  }
+
+  .form-status.is-error {
+    color: #ff6b8b;
+  }
+</style>
+
+<script>
+  const form = document.getElementById('bandas-form') as HTMLFormElement | null;
+  const submitBtn = document.getElementById('form-submit') as HTMLButtonElement | null;
+  const statusEl = document.getElementById('form-status');
+
+  if (form && submitBtn && statusEl) {
+    const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[required], textarea[required]'));
+    const messages: Record<string, string> = {
+      nome: 'Informe seu nome completo.',
+      email: 'Informe um e-mail válido.',
+      telefone: 'Informe um telefone ou WhatsApp.',
+      apresentacao: 'Conte um pouco sobre sua banda ou evento.',
+    };
+
+    function validateField(el: HTMLInputElement | HTMLTextAreaElement): boolean {
+      const errEl = document.getElementById(`${el.id}-error`);
+      let valid = true;
+      if (!el.value.trim()) {
+        valid = false;
+      } else if (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim())) {
+        valid = false;
+      }
+      el.setAttribute('aria-invalid', String(!valid));
+      if (errEl) {
+        errEl.textContent = valid ? '' : messages[el.name] || 'Campo obrigatório.';
+      }
+      return valid;
+    }
+
+    fields.forEach((field) => {
+      let touched = false;
+      field.addEventListener('blur', () => {
+        touched = true;
+        validateField(field);
+      });
+      field.addEventListener('input', () => {
+        if (touched) validateField(field);
+      });
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      let firstInvalid: HTMLElement | null = null;
+      let allValid = true;
+
+      for (const field of fields) {
+        const ok = validateField(field);
+        if (!ok) {
+          allValid = false;
+          if (!firstInvalid) firstInvalid = field;
+        }
+      }
+
+      if (!allValid) {
+        statusEl.className = 'form-status is-error';
+        statusEl.textContent = 'Revise os campos destacados antes de enviar.';
+        firstInvalid?.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      statusEl.className = 'form-status';
+      statusEl.textContent = 'Enviando inscrição...';
+
+      try {
+        const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
+        const res = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body,
+        });
+        if (!res.ok) throw new Error('Falha no envio');
+
+        form.reset();
+        fields.forEach((f) => f.removeAttribute('aria-invalid'));
+        statusEl.className = 'form-status is-success';
+        statusEl.textContent = 'Inscrição enviada! Em breve nossa produção entra em contato.';
+      } catch {
+        statusEl.className = 'form-status is-error';
+        statusEl.textContent =
+          'Não foi possível enviar pelo formulário agora. Você também pode escrever para comercial@poraodacerveja.com.br.';
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  }
+</script>

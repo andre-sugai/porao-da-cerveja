@@ -1,0 +1,157 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  canonicalPath?: string;
+}
+
+const {
+  title,
+  description = SITE.description,
+  ogImage = '/media/hero-poster.jpg',
+  canonicalPath = Astro.url.pathname,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, SITE.name ? Astro.site : undefined).toString();
+const ogImageUrl = new URL(ogImage, Astro.site).toString();
+const fullTitle = title === SITE.name ? `${SITE.name} — ${SITE.tagline}` : `${title} - ${SITE.name}`;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/png" href="/media/logo-header.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton+SC&family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&family=Rubik:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
+    <Header />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Timeline cards .in-view observer (purple glow + gold underline)
+      const timelineItems = document.querySelectorAll<HTMLElement>('[data-timeline-item]');
+      if (timelineItems.length > 0) {
+        if (prefersReduced || !('IntersectionObserver' in window)) {
+          timelineItems.forEach((el) => el.classList.add('in-view'));
+        } else {
+          const timelineObserver = new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                entry.target.classList.toggle('in-view', entry.isIntersecting);
+              }
+            },
+            { threshold: 0.25, rootMargin: '0px 0px -8% 0px' },
+          );
+          timelineItems.forEach((el) => timelineObserver.observe(el));
+        }
+      }
+
+      // 2. Scroll-linked parallax for .float1/.float2/.float3 & .text-lead (passive + IO gated, no idle loop)
+      if (!prefersReduced) {
+        const floatEls = Array.from(document.querySelectorAll<HTMLElement>('.float1, .float2, .float3'));
+        const leadEls = Array.from(document.querySelectorAll<HTMLElement>('.text-lead'));
+        const visibleSet = new Set<HTMLElement>();
+        let ticking = false;
+
+        function updateScrollMotion() {
+          const vh = window.innerHeight || 1;
+          for (const el of visibleSet) {
+            const rect = el.getBoundingClientRect();
+            const progress = Math.max(0, Math.min(1.2, 1 - rect.top / vh));
+
+            if (el.classList.contains('text-lead')) {
+              const clamped = Math.max(0, Math.min(1, progress));
+              const offset = clamped * 160;
+              el.style.transform = `translateX(${-offset}px)`;
+              el.style.opacity = String(Math.min(1, 0.2 + clamped * 0.8));
+            } else {
+              const scale = 1 + Math.min(progress * 0.05, 0.05);
+              const opacity = 0.72 + Math.min(progress * 0.28, 0.28);
+              let direction = -1;
+              let speed = 1;
+              if (el.classList.contains('float1')) {
+                direction = 1;
+                speed = 0.55;
+              } else if (el.classList.contains('float3')) {
+                direction = 1;
+                speed = 0.85;
+              }
+              const translateY = direction * Math.min(progress * 64 * speed, 64 * speed);
+              el.style.transform = `translateY(${translateY.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+              el.style.opacity = opacity.toFixed(2);
+            }
+          }
+          ticking = false;
+        }
+
+        function onScroll() {
+          if (!ticking && visibleSet.size > 0) {
+            ticking = true;
+            requestAnimationFrame(updateScrollMotion);
+          }
+        }
+
+        const motionEls = [...floatEls, ...leadEls];
+        if (motionEls.length > 0 && 'IntersectionObserver' in window) {
+          const motionObserver = new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                const el = entry.target as HTMLElement;
+                if (entry.isIntersecting) {
+                  visibleSet.add(el);
+                } else {
+                  visibleSet.delete(el);
+                }
+              }
+              if (visibleSet.size > 0) {
+                onScroll();
+              }
+            },
+            { threshold: 0, rootMargin: '100px 0px' },
+          );
+          motionEls.forEach((el) => motionObserver.observe(el));
+          window.addEventListener('scroll', onScroll, { passive: true });
+        }
+      }
+    </script>
+  </body>
+</html>

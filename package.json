@@ -1,0 +1,17 @@
+{
+  "name": "porao-da-cerveja-astro",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/netlify": "^8.3.0",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.3"
+  }
+}

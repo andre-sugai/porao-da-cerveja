@@ -1,0 +1,275 @@
+---
+import { MENU_CATEGORIES } from '../data/menu';
+
+interface Props {
+  preview?: boolean;
+  idPrefix?: string;
+}
+
+const { preview = false, idPrefix = 'menu' } = Astro.props;
+
+const categories = preview
+  ? MENU_CATEGORIES.filter((cat) => cat.id === 'artesanais' || cat.id === 'populares').map((cat) => ({
+      ...cat,
+      items: cat.items.slice(0, 3),
+    }))
+  : MENU_CATEGORIES;
+---
+
+<div class="menu-tabs" data-tabs>
+  <div class="menu-tablist" role="tablist" aria-label="Categorias do cardápio">
+    {
+      categories.map((cat, idx) => (
+        <button
+          type="button"
+          role="tab"
+          id={`${idPrefix}-tab-${cat.id}`}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          tabindex={idx === 0 ? '0' : '-1'}
+          data-tab-target={`${idPrefix}-panel-${cat.id}`}
+        >
+          {cat.label}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="menu-panels">
+    {
+      categories.map((cat, idx) => (
+        <div
+          id={`${idPrefix}-panel-${cat.id}`}
+          role="tabpanel"
+          aria-labelledby={`${idPrefix}-tab-${cat.id}`}
+          tabindex={idx === 0 ? '0' : undefined}
+          hidden={idx !== 0 ? 'until-found' : undefined}
+        >
+          <div class="menu-panel__inner">
+            <ul class="menu-list">
+              {cat.items.map((item) => (
+                <li class="menu-item">
+                  <div class="menu-item__info">
+                    <div class="menu-item__title-row">
+                      <h3>{item.name}</h3>
+                      {item.badge && <span class="menu-badge">{item.badge}</span>}
+                    </div>
+                    <p>{item.description}</p>
+                  </div>
+                  <a
+                    class="btn-whatsapp"
+                    href={item.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Pedir no WhatsApp
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            {preview && (
+              <div class="menu-preview-cta">
+                <a class="btn-outline" href="/cervejas/">
+                  Ver MENU COMPLETO
+                </a>
+              </div>
+            )}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .menu-tabs {
+    width: 100%;
+  }
+
+  .menu-tablist {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.5rem, 2vw, 1.5rem);
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    margin-bottom: 1.5rem;
+  }
+
+  .menu-tablist::-webkit-scrollbar {
+    display: none;
+  }
+
+  .menu-tablist [role='tab'] {
+    position: relative;
+    flex: none;
+    background: transparent;
+    border: 0;
+    padding: 0.9rem 0.5rem;
+    min-height: 48px;
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2.5vw, 2rem);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+
+  .menu-tablist [role='tab']:hover {
+    color: #fff;
+  }
+
+  .menu-tablist [role='tab'][aria-selected='true'] {
+    color: #fff;
+  }
+
+  .menu-tablist [role='tab'][aria-selected='true']::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    border-block-end: 3px solid var(--color-magenta);
+  }
+
+  .menu-panels {
+    display: grid;
+  }
+
+  .menu-panels > [role='tabpanel'] {
+    grid-area: 1 / 1;
+  }
+
+  /* Keep visual padding/borders on inner wrapper so hidden=until-found never paints empty strips */
+  .menu-panel__inner {
+    padding-block: 0.25rem;
+  }
+
+  .menu-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .menu-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: clamp(1.1rem, 2.2vw, 1.5rem);
+    background: rgba(15, 6, 28, 0.72);
+    border: 1px solid rgba(99, 0, 255, 0.6);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .menu-item:hover {
+    border-color: var(--color-magenta);
+    box-shadow: 0 0 28px rgba(99, 0, 255, 0.35);
+  }
+
+  @media (min-width: 680px) {
+    .menu-item {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .menu-item__info {
+    max-width: 56ch;
+  }
+
+  .menu-item__title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .menu-item h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin: 0;
+    color: #fff;
+  }
+
+  .menu-badge {
+    display: inline-block;
+    padding: 0.18rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-purple);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .menu-item p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+  }
+
+  .menu-item .btn-whatsapp {
+    flex-shrink: 0;
+  }
+
+  .menu-preview-cta {
+    margin-top: 1.5rem;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+
+    function activateTab(selected: HTMLButtonElement, focus = false) {
+      const targetId = selected.dataset.tabTarget;
+      for (const tab of tabs) {
+        const isCurrent = tab === selected;
+        tab.setAttribute('aria-selected', String(isCurrent));
+        tab.tabIndex = isCurrent ? 0 : -1;
+      }
+      for (const panel of panels) {
+        const isCurrent = panel.id === targetId;
+        if (isCurrent) {
+          panel.removeAttribute('hidden');
+          panel.setAttribute('tabindex', '0');
+        } else {
+          panel.setAttribute('hidden', 'until-found');
+          panel.removeAttribute('tabindex');
+        }
+      }
+      if (focus) selected.focus();
+      selected.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activateTab(tab));
+      tab.addEventListener('keydown', (event) => {
+        let nextIndex = index;
+        if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === 'Home') nextIndex = 0;
+        else if (event.key === 'End') nextIndex = tabs.length - 1;
+        else return;
+
+        event.preventDefault();
+        activateTab(tabs[nextIndex], true);
+      });
+    });
+
+    panels.forEach((panel) => {
+      panel.addEventListener('beforematch', () => {
+        const owner = tabs.find((t) => t.dataset.tabTarget === panel.id);
+        if (owner) activateTab(owner);
+      });
+    });
+  });
+</script>

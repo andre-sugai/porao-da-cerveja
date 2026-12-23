@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Página não encontrada" description="A página que você procurou não foi encontrada no site do Porão da Cerveja.">
+  <section class="page-hero not-found bg-pattern1">
+    <div class="container not-found__inner">
+      <p class="not-found__code font-display">404</p>
+      <h1 class="section-title">Você se perdeu no porão</h1>
+      <p>A página que você tentou acessar não existe ou mudou de endereço.</p>
+      <div class="not-found__actions">
+        <a class="btn-solid" href="/">Voltar para a Home</a>
+        <a class="btn-outline" href="/cervejas/">Ver Cardápio</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    min-height: 75svh;
+    display: grid;
+    place-items: center;
+    text-align: center;
+  }
+
+  .not-found__code {
+    font-size: clamp(5rem, 16vw, 11rem);
+    color: var(--color-magenta);
+    margin: 0;
+    line-height: 0.9;
+    text-shadow: 0 0 40px rgba(255, 0, 211, 0.45);
+  }
+
+  .not-found__inner p {
+    color: var(--color-text-muted);
+    max-width: 46ch;
+    margin: 0 auto 1.75rem;
+  }
+
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+</style>

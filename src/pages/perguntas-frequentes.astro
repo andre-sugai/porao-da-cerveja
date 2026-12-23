@@ -1,0 +1,232 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LocationSection from '../components/LocationSection.astro';
+import { FAQ_ITEMS, NOT_TOLERATED } from '../data/faq';
+---
+
+<BaseLayout
+  title="Perguntas Frequentes"
+  description="Tire dúvidas sobre horários de abertura, entrada de menores de 18 anos, como tocar no Porão da Cerveja e nossa política de respeito."
+>
+  <section class="page-hero faq-hero bg-pattern1">
+    <div class="container faq-hero__inner">
+      <img class="faq-art float1" src="/media/art-faq-1.png" alt="" aria-hidden="true" width="220" height="183" />
+      <div class="faq-hero__center">
+        <p class="eyebrow">Dúvidas comuns</p>
+        <h1 class="section-title">Perguntas Frequentes</h1>
+      </div>
+      <img class="faq-art float2" src="/media/art-faq-2.png" alt="" aria-hidden="true" width="220" height="183" />
+    </div>
+  </section>
+
+  <section class="faq-section">
+    <div class="container faq-container">
+      <div class="accordion" aria-label="Lista de perguntas frequentes">
+        {
+          FAQ_ITEMS.map((item, idx) => (
+            <details open={idx === 0}>
+              <summary>{item.question}</summary>
+              <div class="accordion__content">
+                <p>{item.answer}</p>
+                <a class="btn-outline" href={item.ctaHref}>
+                  {item.ctaLabel}
+                </a>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="manifesto-section" aria-labelledby="manifesto-heading">
+    <div class="container manifesto-inner">
+      <h2 id="manifesto-heading" class="manifesto-title">COISAS QUE NÓS NÃO TOLERAMOS!</h2>
+      <ul class="manifesto-list">
+        {NOT_TOLERATED.map((term) => <li>{term}</li>)}
+      </ul>
+      <p class="manifesto-copy">
+        Somos um espaço que acolhe todos como são, celebramos a diversidade e a inclusão de todas
+        as culturas e estilos musicais!
+      </p>
+      <p class="manifesto-copy-muted">
+        Há mais de uma década, o Porão da Cerveja é um dos principais pontos de encontro da cena
+        underground de São Paulo, conhecido por seu ambiente acolhedor, intimista e autêntico.
+      </p>
+    </div>
+  </section>
+
+  <LocationSection showHeading={true} />
+</BaseLayout>
+
+<style>
+  .faq-hero {
+    text-align: center;
+  }
+
+  .faq-hero__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    justify-items: center;
+    gap: 1.5rem;
+  }
+
+  .faq-art {
+    display: none;
+    max-width: 180px;
+    height: auto;
+    opacity: 0.9;
+  }
+
+  @media (min-width: 820px) {
+    .faq-hero__inner {
+      grid-template-columns: 180px 1fr 180px;
+    }
+
+    .faq-art {
+      display: block;
+    }
+  }
+
+  .faq-section {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    background: #000;
+  }
+
+  .faq-container {
+    max-width: 880px;
+  }
+
+  .accordion {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .accordion details {
+    background: #0d051a;
+    border: 1px solid var(--color-purple);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .accordion details[open] {
+    border-color: var(--color-magenta);
+    box-shadow: 0 0 32px rgba(99, 0, 255, 0.35);
+  }
+
+  .accordion summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1.25rem 1.4rem;
+    min-height: 56px;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .accordion summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .accordion summary::before {
+    content: '';
+    inline-size: 1em;
+    block-size: 1em;
+    flex-shrink: 0;
+    background-color: var(--color-magenta);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      no-repeat center / contain;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      no-repeat center / contain;
+    rotate: -90deg;
+  }
+
+  .accordion details[open] > summary::before {
+    rotate: 0deg;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .accordion summary::before {
+      transition: rotate 0.2s ease;
+    }
+
+    .accordion details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+      transition: block-size 0.3s ease-in-out, content-visibility 0.3s allow-discrete;
+    }
+
+    .accordion details:not([open])::details-content {
+      block-size: 0;
+    }
+  }
+
+  .accordion__content {
+    padding: 0 1.4rem 1.5rem 3.25rem;
+    color: var(--color-text-muted);
+  }
+
+  .accordion__content p {
+    margin: 0 0 1.15rem;
+    font-size: 1rem;
+  }
+
+  /* Manifesto */
+  .manifesto-section {
+    background: linear-gradient(135deg, #210018 0%, #ff003a 100%);
+    padding-block: clamp(3.5rem, 7vw, 5.5rem);
+    text-align: center;
+  }
+
+  .manifesto-inner {
+    max-width: 920px;
+  }
+
+  .manifesto-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.6vw, 3.8rem);
+    text-transform: uppercase;
+    margin: 0 0 1.75rem;
+    color: #fff;
+  }
+
+  .manifesto-list {
+    list-style: none;
+    margin: 0 0 2rem;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.9rem;
+  }
+
+  .manifesto-list li {
+    padding: 0.65rem 1.35rem;
+    background: #000;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 2.2vw, 1.8rem);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .manifesto-copy {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #fff;
+    max-width: 60ch;
+    margin: 0 auto 0.85rem;
+  }
+
+  .manifesto-copy-muted {
+    font-size: 0.98rem;
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 58ch;
+    margin: 0 auto;
+  }
+</style>

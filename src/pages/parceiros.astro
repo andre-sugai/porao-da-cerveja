@@ -1,0 +1,184 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+
+const partners = [
+  {
+    name: 'Porão Cultural',
+    tagline: 'SARAU | ARTE | CULTURA',
+    logo: '/media/partner-porao-cultural-logo.png',
+    bg: '/media/partner-porao-cultural-bg.webp',
+    hoursSunMon: 'DOM e SEG: 3pm~9pm',
+    hoursTueFri: 'TER à SEX: 3pm~2am',
+  },
+  {
+    name: 'La Niña',
+    tagline: 'ESTAMPARIA COM ARTES AUTORAIS',
+    logo: '/media/partner-la-nina-logo.png',
+    bg: '/media/partner-la-nina-bg.jpg',
+    hoursSunMon: 'DOM e SEG: 3pm~8pm',
+    hoursTueFri: 'TER à SEX: 3pm~2am',
+  },
+];
+---
+
+<BaseLayout
+  title="Parceiros"
+  description="Conheça os parceiros do andar superior do Porão da Cerveja: Porão Cultural e La Niña Estamparia."
+>
+  <section class="partners-header page-hero bg-pattern1">
+    <div class="container">
+      <p class="eyebrow">No andar superior</p>
+      <h1 class="section-title">Parceiros</h1>
+    </div>
+  </section>
+
+  <section class="partners-split" aria-label="Lista de parceiros">
+    {
+      partners.map((partner) => (
+        <article class="partner-card">
+          <img class="partner-card__bg" src={partner.bg} alt="" aria-hidden="true" loading="lazy" />
+          <div class="partner-card__overlay">
+            <img
+              class="partner-card__logo"
+              src={partner.logo}
+              alt={partner.name}
+              width="200"
+              height="200"
+              loading="lazy"
+            />
+            <h2>{partner.name}</h2>
+            <p class="partner-card__tagline">{partner.tagline}</p>
+            <p class="partner-card__location">
+              {SITE.address.street} - {SITE.address.neighborhood}
+              <br />
+              <strong>No Andar Superior</strong>
+            </p>
+
+            <div class="partner-card__boxes">
+              <div class="purple-card">
+                <h3>Endereço</h3>
+                <p>{SITE.address.full}</p>
+                <a
+                  class="btn-outline"
+                  href={SITE.maps.directionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Ver Rotas
+                </a>
+              </div>
+              <div class="purple-card">
+                <h3>Horários</h3>
+                <p>
+                  {partner.hoursSunMon}
+                  <br />
+                  {partner.hoursTueFri}
+                </p>
+                <a class="btn-outline" href="/programacao/">
+                  Ver Agenda
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </section>
+</BaseLayout>
+
+<style>
+  .partners-header {
+    text-align: center;
+    padding-bottom: 2.5rem;
+  }
+
+  .partners-split {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 960px) {
+    .partners-split {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .partner-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 600px;
+    border-top: 1px solid rgba(99, 0, 255, 0.5);
+  }
+
+  .partner-card__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .partner-card__overlay {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    padding: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.5rem);
+    background: rgba(0, 0, 0, 0.84);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .partner-card__logo {
+    max-width: 180px;
+    max-height: 150px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 24px rgba(255, 255, 255, 0.15));
+  }
+
+  .partner-card h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.8vw, 3.2rem);
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  .partner-card__tagline {
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    letter-spacing: 0.06em;
+    color: var(--color-magenta);
+    margin: 0;
+  }
+
+  .partner-card__location {
+    color: var(--color-text-muted);
+    margin: 0 0 1rem;
+  }
+
+  .partner-card__boxes {
+    width: 100%;
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    text-align: left;
+  }
+
+  .partner-card__boxes h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    margin: 0 0 0.45rem;
+  }
+
+  .partner-card__boxes p {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    margin: 0 0 1rem;
+  }
+</style>

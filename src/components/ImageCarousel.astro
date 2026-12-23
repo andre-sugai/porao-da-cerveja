@@ -1,0 +1,129 @@
+---
+interface Photo {
+  src: string;
+  alt: string;
+}
+
+interface Props {
+  photos: Photo[];
+  label?: string;
+}
+
+const { photos, label = 'Galeria de fotos do Porão da Cerveja' } = Astro.props;
+---
+
+<div class="carousel" data-carousel role="region" aria-roledescription="carrossel" aria-label={label}>
+  <div class="carousel__track" data-carousel-track>
+    {
+      photos.map((photo) => (
+        <figure class="carousel__slide">
+          <img src={photo.src} alt={photo.alt} width="960" height="640" loading="lazy" decoding="async" />
+        </figure>
+      ))
+    }
+  </div>
+
+  <div class="carousel__controls">
+    <button type="button" class="carousel__btn" data-carousel-prev aria-label="Foto anterior">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+    <button type="button" class="carousel__btn" data-carousel-next aria-label="Próxima foto">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+  </div>
+</div>
+
+<style>
+  .carousel {
+    position: relative;
+  }
+
+  .carousel__track {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    padding-bottom: 0.25rem;
+  }
+
+  .carousel__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .carousel__slide {
+    flex: 0 0 85%;
+    margin: 0;
+    scroll-snap-align: start;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border: 1px solid rgba(99, 0, 255, 0.55);
+    background: #0d0618;
+  }
+
+  @media (min-width: 640px) {
+    .carousel__slide {
+      flex: 0 0 48%;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .carousel__slide {
+      flex: 0 0 32%;
+    }
+  }
+
+  .carousel__slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .carousel__controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    margin-top: 1rem;
+  }
+
+  .carousel__btn {
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.75);
+    border: 1px solid var(--color-magenta);
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .carousel__btn:hover {
+    background: var(--color-purple);
+    transform: translateY(-1px);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-carousel-track]');
+    const prev = root.querySelector<HTMLButtonElement>('[data-carousel-prev]');
+    const next = root.querySelector<HTMLButtonElement>('[data-carousel-next]');
+    if (!track || !prev || !next) return;
+
+    function scrollBySlide(dir: number) {
+      const slide = track!.querySelector<HTMLElement>('.carousel__slide');
+      const step = slide ? slide.offsetWidth + 16 : track!.clientWidth * 0.8;
+      track!.scrollBy({ left: dir * step, behavior: 'smooth' });
+    }
+
+    prev.addEventListener('click', () => scrollBySlide(-1));
+    next.addEventListener('click', () => scrollBySlide(1));
+  });
+</script>

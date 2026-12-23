@@ -1,0 +1,131 @@
+---
+import { SITE } from '../data/site';
+
+interface Props {
+  showHeading?: boolean;
+}
+
+const { showHeading = true } = Astro.props;
+---
+
+<section class="location-section" aria-labelledby={showHeading ? 'location-heading' : undefined}>
+  <div class="container">
+    {
+      showHeading && (
+        <header class="location-section__header">
+          <h2 id="location-heading" class="section-title">VENHA VIVER ESSA EXPERIÊNCIA</h2>
+          <p class="location-section__ref">{SITE.address.reference}</p>
+        </header>
+      )
+    }
+
+    <div class="location-map-wrap">
+      <iframe
+        title={`Mapa do ${SITE.name}`}
+        src={SITE.maps.embedUrl}
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+      ></iframe>
+    </div>
+
+    <div class="location-cards">
+      <article class="purple-card location-card">
+        <h3>Endereço</h3>
+        <p>
+          <strong>{SITE.address.street}</strong><br />
+          <strong>{SITE.address.neighborhood}</strong>, {SITE.address.city}
+        </p>
+        <a
+          class="btn-outline"
+          href={SITE.maps.directionsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>VER ROTAS</span>
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 5h5v5M19 5l-9 9M10 7H6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </article>
+
+      <article class="purple-card location-card">
+        <h3>Horários</h3>
+        <p>
+          <strong>DOMINGO</strong> e <strong>SEGUNDA</strong>: 3pm às 9pm<br />
+          <strong>TERÇA</strong> à <strong>SEXTA</strong>: 3pm às 2am
+        </p>
+        <a class="btn-outline" href="/programacao/">
+          <span>VER AGENDA COMPLETA</span>
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 5h5v5M19 5l-9 9M10 7H6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .location-section {
+    padding-block: clamp(3.5rem, 7vw, 6rem);
+    background: #000;
+  }
+
+  .location-section__header {
+    text-align: center;
+    margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+  }
+
+  .location-section__ref {
+    font-family: var(--font-condensed);
+    font-size: clamp(1.25rem, 2.2vw, 1.9rem);
+    letter-spacing: 0.06em;
+    color: var(--color-magenta);
+    margin: 0;
+  }
+
+  .location-map-wrap {
+    width: 100%;
+    height: clamp(280px, 38vw, 420px);
+    border: 1px solid rgba(99, 0, 255, 0.7);
+    overflow: hidden;
+    background: #0b0614;
+  }
+
+  .location-map-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    filter: grayscale(85%) invert(92%) contrast(92%) hue-rotate(190deg);
+  }
+
+  .location-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+  }
+
+  .location-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+
+  .location-card h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    text-transform: uppercase;
+    margin: 0;
+    letter-spacing: 0.03em;
+  }
+
+  .location-card p {
+    margin: 0 0 0.35rem;
+    color: var(--color-text-muted);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+</style>

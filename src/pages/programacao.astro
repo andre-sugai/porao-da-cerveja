@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InstagramFeed from '../components/InstagramFeed.astro';
+import LocationSection from '../components/LocationSection.astro';
+---
+
+<BaseLayout
+  title="Programação"
+  description="Confira os próximos shows, festivais autorais, karaokê, samba e atrações do Porão da Cerveja na Barra Funda, São Paulo."
+  ogImage="/media/art-rock.png"
+>
+  <section class="page-hero prog-hero">
+    <div class="container prog-hero__inner">
+      <div>
+        <p class="eyebrow">Agenda do Porão</p>
+        <h1 class="section-title">Próximos Shows</h1>
+        <p class="prog-hero__sub">
+          Acompanhe as datas atualizadas dos festivais de bandas autorais, karaokê, samba, jazz,
+          punk e noites especiais na Barra Funda.
+        </p>
+      </div>
+      <img
+        src="/media/art-rock.png"
+        alt="Arte temática rock do Porão da Cerveja"
+        width="300"
+        height="249"
+        class="prog-hero__art float1"
+      />
+    </div>
+  </section>
+
+  <section class="events-band" aria-label="Publicações e programação">
+    <div class="events-band__watermark" aria-hidden="true">
+      <span class="watermark-title text-lead">PROGRAMAÇÃO</span>
+    </div>
+    <div class="container events-band__inner">
+      <InstagramFeed limit={12} />
+    </div>
+  </section>
+
+  <LocationSection showHeading={true} />
+</BaseLayout>
+
+<style>
+  .prog-hero {
+    background: linear-gradient(180deg, #000 0%, #15052b 100%);
+  }
+
+  .prog-hero__inner {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  @media (min-width: 780px) {
+    .prog-hero__inner {
+      grid-template-columns: 1.3fr 0.7fr;
+    }
+  }
+
+  .prog-hero__sub {
+    color: var(--color-text-muted);
+    max-width: 56ch;
+    margin: 0;
+  }
+
+  .prog-hero__art {
+    justify-self: center;
+    max-width: 280px;
+    height: auto;
+    filter: drop-shadow(0 0 36px rgba(99, 0, 255, 0.55));
+  }
+
+  .events-band {
+    position: relative;
+    background: var(--color-purple);
+    padding-block: clamp(3rem, 6vw, 5rem);
+    overflow: hidden;
+  }
+
+  .events-band__watermark {
+    position: absolute;
+    top: 0.75rem;
+    left: 2rem;
+    right: 0;
+    pointer-events: none;
+  }
+
+  .events-band__inner {
+    position: relative;
+    z-index: 1;
+  }
+</style>
